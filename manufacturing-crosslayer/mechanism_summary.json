@@ -1,0 +1,133 @@
+[
+  {
+    "case": "atom_vs_continuous",
+    "want": "YES",
+    "status": "VALID_CERTIFIED",
+    "actual": {
+      "a_p": "1",
+      "reason": "all three conditions proved",
+      "v_c": "1",
+      "v_p": "1"
+    },
+    "c7": true
+  },
+  {
+    "case": "competing_tail",
+    "want": "UNKNOWN",
+    "status": "RESOURCE_LIMIT",
+    "actual": {
+      "a_p": "1",
+      "reason": "valid mathematical inputs insufficient for definite decision",
+      "v_c": "1",
+      "v_p": "\u22a5"
+    },
+    "c7": true
+  },
+  {
+    "case": "disjoint",
+    "want": "YES",
+    "status": "VALID_CERTIFIED",
+    "actual": {
+      "a_p": "1",
+      "reason": "all three conditions proved",
+      "v_c": "1",
+      "v_p": "1"
+    },
+    "c7": true
+  },
+  {
+    "case": "full_overlap",
+    "want": "UNKNOWN",
+    "status": "RESOURCE_LIMIT",
+    "actual": {
+      "a_p": "1",
+      "reason": "valid mathematical inputs insufficient for definite decision",
+      "v_c": "1",
+      "v_p": "\u22a5"
+    },
+    "c7": true
+  },
+  {
+    "case": "legal_stop",
+    "want": "FALLBACK",
+    "status": "DOMAIN_UNPROVEN",
+    "actual": null,
+    "c7": false
+  },
+  {
+    "case": "physical_constraint_unknown",
+    "want": "FALLBACK",
+    "status": "DOMAIN_UNPROVEN",
+    "actual": null,
+    "c7": false
+  },
+  {
+    "case": "post_completion",
+    "want": "YES",
+    "status": "VALID_CERTIFIED",
+    "actual": {
+      "a_p": "1",
+      "reason": "all three conditions proved",
+      "v_c": "1",
+      "v_p": "1"
+    },
+    "c7": true
+  },
+  {
+    "case": "post_completion_observation",
+    "want": "FALLBACK",
+    "status": "DOMAIN_UNPROVEN",
+    "actual": null,
+    "c7": false
+  },
+  {
+    "case": "shared_atom",
+    "want": "UNKNOWN",
+    "status": "RESOURCE_LIMIT",
+    "actual": {
+      "a_p": "1",
+      "reason": "valid mathematical inputs insufficient for definite decision",
+      "v_c": "1",
+      "v_p": "\u22a5"
+    },
+    "c7": true
+  },
+  {
+    "case": "small_budget",
+    "want": "FALLBACK",
+    "status": "DOMAIN_UNPROVEN",
+    "actual": null,
+    "c7": false
+  },
+  {
+    "case": "small_overlap",
+    "want": "YES",
+    "status": "VALID_CERTIFIED",
+    "actual": {
+      "a_p": "1",
+      "reason": "all three conditions proved",
+      "v_c": "1",
+      "v_p": "1"
+    },
+    "c7": true
+  },
+  {
+    "case": "touch",
+    "want": "YES",
+    "status": "VALID_CERTIFIED",
+    "actual": {
+      "a_p": "1",
+      "reason": "all three conditions proved",
+      "v_c": "1",
+      "v_p": "1"
+    },
+    "c7": true
+  },
+  {
+    "case": "zero_fault_class",
+    "want": "FALLBACK",
+    "status": "DOMAIN_UNPROVEN",
+    "actual": null,
+    "c7": false
+  }
+]

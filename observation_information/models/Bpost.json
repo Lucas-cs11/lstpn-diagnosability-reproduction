@@ -1,0 +1,227 @@
+{
+  "initial": {
+    "start": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "select_c0s0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "c0s0begin": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "c0s0time",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "c0s0fin": 1
+      },
+      "pre": {
+        "c0s0begin": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "c0s0finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "c0s0done": 1
+      },
+      "pre": {
+        "c0s0fin": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "c0s0post",
+      "kind": "immediate",
+      "label": "L",
+      "post": {
+        "c0s0end": 1
+      },
+      "pre": {
+        "c0s0done": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "select_c0s1",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "c0s1begin": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "3",
+        "4"
+      ],
+      "id": "c0s1time",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "c0s1fin": 1
+      },
+      "pre": {
+        "c0s1begin": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "c0s1finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "c0s1done": 1
+      },
+      "pre": {
+        "c0s1fin": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "c0s1post",
+      "kind": "immediate",
+      "label": "R",
+      "post": {
+        "c0s1end": 1
+      },
+      "pre": {
+        "c0s1done": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "select_c1s0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "c1s0begin": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "c1s0time",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "c1s0fin": 1
+      },
+      "pre": {
+        "c1s0begin": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "c1s0finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "c1s0done": 1
+      },
+      "pre": {
+        "c1s0fin": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "c1s0post",
+      "kind": "immediate",
+      "label": "R",
+      "post": {
+        "c1s0end": 1
+      },
+      "pre": {
+        "c1s0done": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "select_c1s1",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "c1s1begin": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "3",
+        "4"
+      ],
+      "id": "c1s1time",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "c1s1fin": 1
+      },
+      "pre": {
+        "c1s1begin": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "c1s1finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "c1s1done": 1
+      },
+      "pre": {
+        "c1s1fin": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "c1s1post",
+      "kind": "immediate",
+      "label": "L",
+      "post": {
+        "c1s1end": 1
+      },
+      "pre": {
+        "c1s1done": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "model": "r15.9",
+    "request_sha": "d7b389fb4ed72832e999ec132572c8ef143875561cb7f7c5d20abd8a5a1bfb9f",
+    "status": "RESOURCE_LIMIT",
+    "vP": "\u22a5",
+    "aP": "1",
+    "vc": "1",
+    "Pe": [
+      "0",
+      "1/2"
+    ],
+    "Gamma": [
+      "0",
+      "1"
+    ],
+    "candidate_cpu": 14.762175,
+    "candidate_wall": 14.769772145,
+    "candidate_rss": 43284,
+    "baseline_status": "RESOURCE_LIMIT",
+    "baseline_cpu": 14.977224,
+    "baseline_wall": 14.992357848,
+    "baseline_cpu_stop": true,
+    "support_rows": 12924,
+    "support_nodes": 121514,
+    "support_splits": 22554,
+    "c7_stages": 8,
+    "source_sha": "d22094dc60d9b9a398b43e4d7ac3dabe8a0eccd4537b28418f64f6ef5e5a6382"
+  },
+  {
+    "model": "r36.4",
+    "request_sha": "e4fd8a7693974ad775ee75aa218abb04ea63c7421d86a95a68086189279fe80d",
+    "status": "VALID_CERTIFIED",
+    "vP": "1",
+    "aP": "1",
+    "vc": "1",
+    "Pe": [
+      "0",
+      "1/124157214720000000"
+    ],
+    "Gamma": [
+      "62078607359999999/62078607360000000",
+      "1"
+    ],
+    "candidate_cpu": 8.872608,
+    "candidate_wall": 8.849492004,
+    "candidate_rss": 43220,
+    "baseline_status": "RESOURCE_LIMIT",
+    "baseline_cpu": 14.96809,
+    "baseline_wall": 14.974315519,
+    "baseline_cpu_stop": true,
+    "support_rows": 12924,
+    "support_nodes": 121514,
+    "support_splits": 22554,
+    "c7_stages": 8,
+    "source_sha": "d22094dc60d9b9a398b43e4d7ac3dabe8a0eccd4537b28418f64f6ef5e5a6382"
+  },
+  {
+    "model": "r36.5",
+    "request_sha": "782042f75f206b27d38afe67d17832811cc0ef486aff0771a2077d6b4b0a9958",
+    "status": "VALID_CERTIFIED",
+    "vP": "1",
+    "aP": "1",
+    "vc": "1",
+    "Pe": [
+      "0",
+      "0"
+    ],
+    "Gamma": [
+      "1",
+      "1"
+    ],
+    "candidate_cpu": 7.901266000000001,
+    "candidate_wall": 7.892290296,
+    "candidate_rss": 43208,
+    "baseline_status": "RESOURCE_LIMIT",
+    "baseline_cpu": 14.957324,
+    "baseline_wall": 15.00444923,
+    "baseline_cpu_stop": true,
+    "support_rows": 12924,
+    "support_nodes": 121514,
+    "support_splits": 22554,
+    "c7_stages": 8,
+    "source_sha": "d22094dc60d9b9a398b43e4d7ac3dabe8a0eccd4537b28418f64f6ef5e5a6382"
+  },
+  {
+    "model": "r36.6",
+    "request_sha": "c0805e629cdd4d8e362e208aa0b1db19315f0d8692b7cad8cafcfc6918e90edb",
+    "status": "VALID_CERTIFIED",
+    "vP": "1",
+    "aP": "1",
+    "vc": "1",
+    "Pe": [
+      "0",
+      "0"
+    ],
+    "Gamma": [
+      "1",
+      "1"
+    ],
+    "candidate_cpu": 5.817591,
+    "candidate_wall": 5.817549711,
+    "candidate_rss": 43096,
+    "baseline_status": "RESOURCE_LIMIT",
+    "baseline_cpu": 14.967388,
+    "baseline_wall": 14.977804136,
+    "baseline_cpu_stop": true,
+    "support_rows": 12924,
+    "support_nodes": 121514,
+    "support_splits": 22554,
+    "c7_stages": 8,
+    "source_sha": "d22094dc60d9b9a398b43e4d7ac3dabe8a0eccd4537b28418f64f6ef5e5a6382"
+  }
+]

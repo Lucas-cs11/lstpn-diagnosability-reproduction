@@ -1,0 +1,123 @@
+{
+  "initial": {
+    "start": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "nselect",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "na": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "nx",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nb": 1
+      },
+      "pre": {
+        "na": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ny",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nc": 1
+      },
+      "pre": {
+        "nb": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "nfinish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "nc": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "fselect",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fa": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fx",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fb": 1
+      },
+      "pre": {
+        "fa": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "3",
+        "4"
+      ],
+      "id": "fy",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fc": 1
+      },
+      "pre": {
+        "fb": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ffinish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "fc": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

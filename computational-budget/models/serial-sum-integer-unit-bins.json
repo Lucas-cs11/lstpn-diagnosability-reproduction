@@ -1,0 +1,110 @@
+{
+  "initial": {
+    "start": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "n": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "choose",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "before_pre": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "normal_service",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "join": 1
+      },
+      "pre": {
+        "n": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1/2",
+        "5/2"
+      ],
+      "id": "clock_fault",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "post": 1
+      },
+      "pre": {
+        "pre": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "service",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "join": 1
+      },
+      "pre": {
+        "post": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "join": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "extra_clock",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "pre": 1
+      },
+      "pre": {
+        "before_pre": 1
+      },
+      "weight": null
+    }
+  ]
+}

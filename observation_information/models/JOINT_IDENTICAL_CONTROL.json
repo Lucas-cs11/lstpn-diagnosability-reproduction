@@ -1,0 +1,175 @@
+{
+  "initial": {
+    "start": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "b0_select",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b0_0": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "b0_d0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "b0_1": 1
+      },
+      "pre": {
+        "b0_0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "b0_complete",
+      "kind": "immediate",
+      "label": "L",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "b0_1": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "b1_select",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b1_0": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "3",
+        "4"
+      ],
+      "id": "b1_d0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "b1_1": 1
+      },
+      "pre": {
+        "b1_0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "b1_complete",
+      "kind": "immediate",
+      "label": "R",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "b1_1": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "b2_select",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b2_0": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "b2_d0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "b2_1": 1
+      },
+      "pre": {
+        "b2_0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "b2_complete",
+      "kind": "immediate",
+      "label": "L",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "b2_1": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "b3_select",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b3_0": 1
+      },
+      "pre": {
+        "start": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "3",
+        "4"
+      ],
+      "id": "b3_d0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "b3_1": 1
+      },
+      "pre": {
+        "b3_0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "b3_complete",
+      "kind": "immediate",
+      "label": "R",
+      "post": {
+        "done": 1
+      },
+      "pre": {
+        "b3_1": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

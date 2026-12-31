@@ -1,0 +1,149 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "nresource": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nwin0": 1
+      },
+      "pre": {
+        "nresource": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ndone0",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "nwin0": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nwin1": 1
+      },
+      "pre": {
+        "nresource": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ndone1",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "nwin1": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fresource": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fwin0": 1
+      },
+      "pre": {
+        "fresource": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fdone0",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fwin0": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fwin1": 1
+      },
+      "pre": {
+        "fresource": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fdone1",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fwin1": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

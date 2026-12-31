@@ -1,0 +1,59 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "n0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "a": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "f0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "cn",
+      "kind": "immediate",
+      "label": "A",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "a": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "cf",
+      "kind": "immediate",
+      "label": "B",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "b": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

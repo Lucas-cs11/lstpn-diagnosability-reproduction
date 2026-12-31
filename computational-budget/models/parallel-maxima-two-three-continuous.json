@@ -1,0 +1,145 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "a": 1,
+        "b": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "d": 1,
+        "e": 1,
+        "f": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "a",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "adone": 1
+      },
+      "pre": {
+        "a": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "b",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "bdone": 1
+      },
+      "pre": {
+        "b": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "d",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ddone": 1
+      },
+      "pre": {
+        "d": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "e",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "edone": 1
+      },
+      "pre": {
+        "e": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fdone": 1
+      },
+      "pre": {
+        "f": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "nc",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "adone": 1,
+        "bdone": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "fc",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "ddone": 1,
+        "edone": 1,
+        "fdone": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

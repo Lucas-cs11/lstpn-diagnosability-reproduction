@@ -1,0 +1,706 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "p1-canonical/v1"
+    },
+    "adapter_id": {
+      "const": "e4-wrapper/v1"
+    },
+    "source_wire": {
+      "enum": [
+        "e4-continuous/v2",
+        "e4-affine-regions/v1"
+      ]
+    },
+    "raw_b64": {
+      "type": "string",
+      "contentEncoding": "base64"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "normalized": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "object",
+          "properties": {
+            "places": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "initial": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "propertyNames": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "timed",
+                      "immediate"
+                    ]
+                  },
+                  "pre": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "post": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "weight": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "distribution": {
+                    "anyOf": [
+                      {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "const": "uniform"
+                              },
+                              "support": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "support"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "const": "piecewise_polynomial"
+                              },
+                              "support": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "coordinates": {
+                                "const": "absolute_delay"
+                              },
+                              "pieces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "interval": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                        },
+                                        {
+                                          "type": "string",
+                                          "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    },
+                                    "coeffs": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                      },
+                                      "minItems": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "interval",
+                                    "coeffs"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 1
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "support",
+                              "coordinates",
+                              "pieces"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "const": "exponential"
+                              },
+                              "support": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "const": "0"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "rate": {
+                                "type": "string",
+                                "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "support",
+                              "rate"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "pre",
+                  "post",
+                  "label",
+                  "weight",
+                  "distribution"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "const": "immediate"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "distribution": {
+                          "type": "null"
+                        },
+                        "weight": {
+                          "type": "string",
+                          "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "const": "timed"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "distribution": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "const": "uniform"
+                                },
+                                "support": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "support"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "const": "piecewise_polynomial"
+                                },
+                                "support": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "coordinates": {
+                                  "const": "absolute_delay"
+                                },
+                                "pieces": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "interval": {
+                                        "type": "array",
+                                        "prefixItems": [
+                                          {
+                                            "type": "string",
+                                            "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                          },
+                                          {
+                                            "type": "string",
+                                            "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                          }
+                                        ],
+                                        "items": false,
+                                        "minItems": 2,
+                                        "maxItems": 2
+                                      },
+                                      "coeffs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string",
+                                          "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                        },
+                                        "minItems": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "interval",
+                                      "coeffs"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "minItems": 1
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "support",
+                                "coordinates",
+                                "pieces"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "const": "exponential"
+                                },
+                                "support": {
+                                  "type": "array",
+                                  "prefixItems": [
+                                    {
+                                      "const": "0"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "items": false,
+                                  "minItems": 2,
+                                  "maxItems": 2
+                                },
+                                "rate": {
+                                  "type": "string",
+                                  "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "support",
+                                "rate"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "weight": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "places",
+            "initial",
+            "transitions"
+          ],
+          "additionalProperties": false
+        },
+        "task": {
+          "type": "object",
+          "properties": {
+            "H_psi": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "B_c": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "B_d": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "horizon": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "k_bound": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fault_transitions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "completion_transitions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "completion_markings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "minItems": 1
+            },
+            "termination_policy": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "H_psi",
+            "B_c",
+            "B_d",
+            "horizon",
+            "k_bound",
+            "fault_transitions",
+            "completion_transitions",
+            "completion_markings",
+            "termination_policy"
+          ],
+          "additionalProperties": false
+        },
+        "observation": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "completion_time_continuous",
+                "external_word_first_completion_time"
+              ]
+            },
+            "precision": {
+              "enum": [
+                "Q1",
+                "Q2",
+                "Q3"
+              ]
+            },
+            "quant_origin": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quant_width": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dimensions": {
+              "enum": [
+                [
+                  "time"
+                ],
+                [
+                  "word",
+                  "time"
+                ]
+              ]
+            },
+            "termination_observable": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "kind",
+            "precision",
+            "quant_origin",
+            "quant_width",
+            "dimensions",
+            "termination_observable"
+          ],
+          "additionalProperties": false
+        },
+        "decision": {
+          "type": "object",
+          "properties": {
+            "pi0": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "pi1": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "epsilon": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "delta": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            },
+            "gamma": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+            }
+          },
+          "required": [
+            "pi0",
+            "pi1",
+            "epsilon",
+            "delta",
+            "gamma"
+          ],
+          "additionalProperties": false
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "max_nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_splits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_depth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cpu_seconds": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "wall_seconds": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "max_nodes",
+            "max_splits",
+            "max_depth"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "model",
+        "task",
+        "observation",
+        "decision",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "semantic_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "joint_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "validation_status": {
+      "const": "DOMAIN_UNPROVEN"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "version",
+    "adapter_id",
+    "source_wire",
+    "raw_b64",
+    "raw_sha256",
+    "normalized",
+    "semantic_sha256",
+    "joint_key",
+    "validation_status",
+    "reasons"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R0 canonical legacy evidence envelope",
+  "description": "Structural transport validation only. Runtime canonical adapter enforces relational constraints and rederives from original raw bytes."
+}

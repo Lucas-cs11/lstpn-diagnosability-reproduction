@@ -1,0 +1,5 @@
+archived_case_id,reader_facing_alias,relative_receipt
+P2_R4_15.9,reference_limit_r15.9,lower_budget_reference/15.9/receipt.json.gz
+P2_R4_36.4,reference_limit_r36.4,lower_budget_reference/36.4/receipt.json.gz
+P2_R4_36.5,reference_limit_r36.5,lower_budget_reference/36.5/receipt.json.gz
+P2_R4_36.6,reference_limit_r36.6,lower_budget_reference/36.6/receipt.json.gz

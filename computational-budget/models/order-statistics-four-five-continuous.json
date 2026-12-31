@@ -1,0 +1,210 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "n0": 1,
+        "n1": 1,
+        "n2": 1,
+        "n3": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "n0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ncount": 1
+      },
+      "pre": {
+        "n0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "n1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ncount": 1
+      },
+      "pre": {
+        "n1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "n2",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ncount": 1
+      },
+      "pre": {
+        "n2": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "n3",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ncount": 1
+      },
+      "pre": {
+        "n3": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "nc",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "ncount": 3
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fcount": 1
+      },
+      "pre": {
+        "f0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fcount": 1
+      },
+      "pre": {
+        "f1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f2",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fcount": 1
+      },
+      "pre": {
+        "f2": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f3",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fcount": 1
+      },
+      "pre": {
+        "f3": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "f4",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fcount": 1
+      },
+      "pre": {
+        "f4": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fc",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fcount": 4
+      },
+      "weight": "1"
+    }
+  ]
+}

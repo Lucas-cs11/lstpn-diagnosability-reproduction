@@ -1,0 +1,7 @@
+experiment,research_question,primary_results,verification
+Parameterized probability benchmark,Can shared joint measures support different risk specifications?,probability-matrix/data/diagnostic_decisions.csv.gz,probability-matrix/code/recompute.py
+Manufacturing cross-layer relationship,How do feasible shared observation regions relate to probabilistic risk?,manufacturing-crosslayer/results.csv,manufacturing-crosslayer/verify_archive.py
+Observation and quantization,How do event order and completion duration affect risk and coverage?,observation_information/formal_results.csv,observation_information/verify_records.py
+Computational budgets,When do strict bounds determine diagnostic requirements?,computational-budget/results.csv,computational-budget/check_dataset.py
+Randomized structure,How do structure and delay density affect diagnosis?,stochastic_structure/formal_results.csv,stochastic_structure/verify_records.py
+Industrial condition identification,Does retaining stage-time information improve empirical discrimination?,industrial_condition_identification/,industrial_condition_identification/code/replay_results.py

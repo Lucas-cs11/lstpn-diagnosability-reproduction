@@ -1,0 +1,5 @@
+recovery_lower_bound_s,bayes_error_lower,bayes_error_upper,coverage_lower,coverage_upper,probability_diagnosis,execution_status,cpu_s,baseline_status,baseline_cpu_s,normal_paths,fault_paths,shared_words,pairs,empty_intersection,singleton_intersection,positive_width_intersection
+15.9,0,1/2,0,1,⊥,RESOURCE_LIMIT,14.762175,RESOURCE_LIMIT,14.977224,4308,8616,54,907146,132267,10047,764832
+36.4,0,1/124157214720000000,62078607359999999/62078607360000000,1,1,VALID_CERTIFIED,8.872608,RESOURCE_LIMIT,14.96809,4308,8616,54,907146,907122,0,24
+36.5,0,0,1,1,1,VALID_CERTIFIED,7.901266000000001,RESOURCE_LIMIT,14.957324,4308,8616,54,907146,907122,24,0
+36.6,0,0,1,1,1,VALID_CERTIFIED,5.817591,RESOURCE_LIMIT,14.967388,4308,8616,54,907146,907146,0,0

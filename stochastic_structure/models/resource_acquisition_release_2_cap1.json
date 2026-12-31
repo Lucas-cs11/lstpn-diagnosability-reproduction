@@ -1,0 +1,191 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "np0": 1,
+        "np1": 1,
+        "npool": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "nstart0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "na0": 1
+      },
+      "pre": {
+        "np0": 1,
+        "npool": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "nservice0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nd0": 1,
+        "npool": 1
+      },
+      "pre": {
+        "na0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "nstart1",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "na1": 1
+      },
+      "pre": {
+        "np1": 1,
+        "npool": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "nservice1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nd1": 1,
+        "npool": 1
+      },
+      "pre": {
+        "na1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ndone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "nd0": 1,
+        "nd1": 1,
+        "npool": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fp0": 1,
+        "fp1": 1,
+        "fpool": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "fstart0",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fa0": 1
+      },
+      "pre": {
+        "fp0": 1,
+        "fpool": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fservice0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fd0": 1,
+        "fpool": 1
+      },
+      "pre": {
+        "fa0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fstart1",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fa1": 1
+      },
+      "pre": {
+        "fp1": 1,
+        "fpool": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fservice1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fd1": 1,
+        "fpool": 1
+      },
+      "pre": {
+        "fa1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fdone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fd0": 1,
+        "fd1": 1,
+        "fpool": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

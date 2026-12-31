@@ -1,0 +1,65 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "x",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fx": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "y",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fy": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "cx",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fx": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "cy",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fy": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

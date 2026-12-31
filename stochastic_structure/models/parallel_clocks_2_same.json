@@ -1,0 +1,127 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "np0": 1,
+        "np1": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nd0": 1
+      },
+      "pre": {
+        "np0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "nd1": 1
+      },
+      "pre": {
+        "np1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ndone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "nd0": 1,
+        "nd1": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fp0": 1,
+        "fp1": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fd0": 1
+      },
+      "pre": {
+        "fp0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fd1": 1
+      },
+      "pre": {
+        "fp1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fdone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fd0": 1,
+        "fd1": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "n",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "a": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "9"
+    },
+    {
+      "delay": null,
+      "id": "f",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "b": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "9"
+    },
+    {
+      "delay": null,
+      "id": "u",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "c": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "2"
+    },
+    {
+      "delay": null,
+      "id": "cn",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "a": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "cf",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "b": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "u_fault",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "ud": 1
+      },
+      "pre": {
+        "c": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "2",
+        "3"
+      ],
+      "id": "u_service",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "d": 1
+      },
+      "pre": {
+        "ud": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "finish",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "d": 1
+      },
+      "weight": "1"
+    }
+  ]
+}

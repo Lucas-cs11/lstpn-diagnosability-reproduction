@@ -1,0 +1,219 @@
+{
+  "initial": {
+    "s": 1
+  },
+  "transitions": [
+    {
+      "delay": null,
+      "id": "normal",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "np0": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "np1": 1
+      },
+      "pre": {
+        "np0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "np2": 1
+      },
+      "pre": {
+        "np1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns2",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "np3": 1
+      },
+      "pre": {
+        "np2": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns3",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "np4": 1
+      },
+      "pre": {
+        "np3": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "ns4",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "np5": 1
+      },
+      "pre": {
+        "np4": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "ndone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "np5": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": null,
+      "id": "failure",
+      "kind": "immediate",
+      "label": null,
+      "post": {
+        "fp0": 1
+      },
+      "pre": {
+        "s": 1
+      },
+      "weight": "1"
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs0",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fp1": 1
+      },
+      "pre": {
+        "fp0": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs1",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fp2": 1
+      },
+      "pre": {
+        "fp1": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs2",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fp3": 1
+      },
+      "pre": {
+        "fp2": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "1",
+        "2"
+      ],
+      "id": "fs3",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fp4": 1
+      },
+      "pre": {
+        "fp3": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": [
+        "2",
+        "3"
+      ],
+      "id": "fs4",
+      "kind": "uniform",
+      "label": null,
+      "post": {
+        "fp5": 1
+      },
+      "pre": {
+        "fp4": 1
+      },
+      "weight": null
+    },
+    {
+      "delay": null,
+      "id": "fdone",
+      "kind": "immediate",
+      "label": "c",
+      "post": {
+        "end": 1
+      },
+      "pre": {
+        "fp5": 1
+      },
+      "weight": "1"
+    }
+  ]
+}
